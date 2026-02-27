@@ -1,5 +1,6 @@
 from collections.abc import Callable
 
+from shine2mqtt.protocol.constants import PROTOCOL_VERSIONS_WITH_ENCRYPTION
 from shine2mqtt.protocol.frame.cipher import PayloadCipher
 from shine2mqtt.protocol.frame.constants import CRC_LENGTH, DECRYPTION_KEY, HEADER_LENGTH
 from shine2mqtt.protocol.frame.crc.calculator import CRCCalculator
@@ -90,7 +91,10 @@ class FrameDecoder:
 
         encrypted_payload = frame[HEADER_LENGTH : HEADER_LENGTH + header.length - CRC_LENGTH]
 
-        raw_payload = self.payload_cipher.decrypt(encrypted_payload, self.decryption_key)
+        if header.protocol_id in PROTOCOL_VERSIONS_WITH_ENCRYPTION:
+            raw_payload = self.payload_cipher.decrypt(encrypted_payload, self.decryption_key)
+        else:
+            raw_payload = encrypted_payload
 
         try:
             decoder: MessageDecoder = self.decoder_registry.get_decoder(header.function_code)
