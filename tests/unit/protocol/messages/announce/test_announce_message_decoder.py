@@ -8,6 +8,7 @@ from shine2mqtt.protocol.messages.announce.announce import (
     SafetyFunction,
 )
 from shine2mqtt.protocol.messages.announce.decoder import AnnounceRequestDecoder
+from shine2mqtt.protocol.messages.preamble.decoder import PreambleDecoder
 from tests.utils.loader import CapturedFrameLoader
 
 frames, headers, payloads = CapturedFrameLoader.load("announce_message")
@@ -59,7 +60,8 @@ CASES = list(zip(headers, payloads, EXPECTED_MESSAGES, strict=True))
 class TestAnnounceRequestDecoder:
     @pytest.fixture
     def decoder(self):
-        return AnnounceRequestDecoder()
+        preamble_decoder = PreambleDecoder()
+        return AnnounceRequestDecoder(preamble_decoder)
 
     @pytest.mark.parametrize(
         "header,payload,expected_message", CASES, ids=[f"{i}" for i in range(len(CASES))]

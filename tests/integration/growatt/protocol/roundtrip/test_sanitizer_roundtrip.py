@@ -12,6 +12,7 @@ from shine2mqtt.protocol.messages.announce.decoder import AnnounceRequestDecoder
 from shine2mqtt.protocol.messages.data.decoder import DataRequestDecoder
 from shine2mqtt.protocol.messages.get_config.decoder import GetConfigResponseDecoder
 from shine2mqtt.protocol.messages.ping.decoder import PingRequestDecoder
+from shine2mqtt.protocol.messages.preamble.decoder import PreambleDecoder
 from tests.utils.loader import CapturedFrameLoader
 
 announce_frames, announce_headers, announce_payloads = CapturedFrameLoader.load("announce_message")
@@ -48,7 +49,7 @@ def validator():
 def test_sanitize_announce_message_preserves_structure(
     frame, header, payload, sanitizer, validator
 ) -> None:
-    decoder = AnnounceRequestDecoder()
+    decoder = AnnounceRequestDecoder(PreambleDecoder())
 
     sanitized_frame, sanitized_header, sanitized_payload = sanitizer.sanitize(header, payload)
 

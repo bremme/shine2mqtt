@@ -1,8 +1,7 @@
-from dataclasses import dataclass
-
 from shine2mqtt.protocol.frame.header.header import MBAPHeader
 from shine2mqtt.protocol.messages.announce.announce import GrowattAnnounceMessage, SafetyFunction
 from shine2mqtt.protocol.messages.decoder.decoder import MessageDecoder
+from shine2mqtt.protocol.messages.preamble.decoder import PreambleDecoder
 
 POWER_FACTOR_MODES = {
     0: "Unity PF",
@@ -27,17 +26,29 @@ LCD_LANGUAGE_MAP = {
 }
 
 
-@dataclass
+def reg2byte(register: int) -> int:
+    offset = 71
+    return offset + (register * 2)
+
+
+def byte2reg(byte_offset: int) -> int:
+    offset = 71
+    return (byte_offset - offset) // 2
+
+
 class AnnounceRequestDecoder(MessageDecoder[GrowattAnnounceMessage]):
+    def __init__(self, preamble_decoder: PreambleDecoder):
+        self._preamble_decoder = preamble_decoder
+
     def decode(self, header: MBAPHeader, payload: bytes) -> GrowattAnnounceMessage:
+        preamble = self._preamble_decoder.decode(payload, protocol_id=header.protocol_id)
+
         return GrowattAnnounceMessage(
             header=header,
             # Message preamble block #####################################################
-            datalogger_serial=self.decode_str(payload, 0, 10),
-            # 10-30 is \x00
-            inverter_serial=self.decode_str(payload, 30, 10),
-            # 40-60 is \x00
-            timestamp=self._decode_datetime(payload, offset=60, fmt="B"),
+            datalogger_serial=preamble.datalogger_serial,
+            inverter_serial=preamble.inverter_serial,
+            timestamp=preamble.timestamp,
             # Holding registers (read/write) ###########################################
             # See 4.1 Holding Registers in Protocol document v1.20 (page 9)
             # Offset of 71 in the payload, every register is 2 bytes

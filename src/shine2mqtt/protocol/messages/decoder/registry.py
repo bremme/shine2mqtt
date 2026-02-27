@@ -11,6 +11,7 @@ from shine2mqtt.protocol.messages.get_config.decoder import (
     GetConfigResponseDecoder,
 )
 from shine2mqtt.protocol.messages.ping.decoder import PingRequestDecoder
+from shine2mqtt.protocol.messages.preamble.decoder import PreambleDecoder
 from shine2mqtt.protocol.messages.read_register.decoder import ReadMultipleRegistersResponseDecoder
 from shine2mqtt.protocol.messages.set_config.decoder import (
     SetConfigRequestDecoder,
@@ -55,8 +56,10 @@ class DecoderRegistry:
 
         registry = cls()
 
+        preamble_decoder = PreambleDecoder()
+
         # Datalogger to Server pushed messages
-        registry.register_decoder(FunctionCode.ANNOUNCE, AnnounceRequestDecoder())
+        registry.register_decoder(FunctionCode.ANNOUNCE, AnnounceRequestDecoder(preamble_decoder))
         registry.register_decoder(FunctionCode.DATA, DataRequestDecoder())
         registry.register_decoder(FunctionCode.BUFFERED_DATA, BufferDataRequestDecoder())
         registry.register_decoder(FunctionCode.PING, PingRequestDecoder())
