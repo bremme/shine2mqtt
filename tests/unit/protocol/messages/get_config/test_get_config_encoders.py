@@ -35,7 +35,7 @@ class TestGetConfigRequestPayloadEncoder:
 
         payload = encoder.encode(message)
 
-        assert payload == b"XGDABCDEFG\x00\x00\x00\x0a"
+        assert payload == b"XGDABCDEFG" + b"\x00" * 20 + b"\x00\x00\x00\x0a"
 
     def test_encode_get_config_request_different_range(self, encoder):
         header = MBAPHeader(
@@ -54,7 +54,7 @@ class TestGetConfigRequestPayloadEncoder:
 
         payload = encoder.encode(message)
 
-        assert payload == b"XGDABCDEFG\x00\x14\x00\x28"
+        assert payload == b"XGDABCDEFG" + b"\x00" * 20 + b"\x00\x14\x00\x28"
 
 
 class TestGetConfigResponsePayloadEncoder:

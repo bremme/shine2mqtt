@@ -7,13 +7,12 @@ class DataRequestDecoder(MessageDecoder[GrowattDataMessage]):
     def decode(self, header: MBAPHeader, payload: bytes) -> GrowattDataMessage:
         return GrowattDataMessage(
             header=header,
-            # Message header block #####################################################
+            # Message preamble block #####################################################
             datalogger_serial=self.decode_str(payload, 0, 10),
             # 10-30 is \x00 (padding)
             inverter_serial=self.decode_str(payload, 30, 10),
             # 40-60 is \x00 (padding)
             timestamp=self._decode_datetime(payload, offset=60, fmt="B"),
-            # 60-70 is \x00 (padding)
             # Input registers (read) ###################################################
             # See 4.2 Input Reg -> Protocol document v1.20 (page 33)
             # See 4.2 Input Reg -> Protocol document v1.20 (page 48 for TL-X and TL-XH)

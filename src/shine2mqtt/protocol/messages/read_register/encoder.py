@@ -4,7 +4,9 @@ from shine2mqtt.protocol.messages.read_register.read_register import (
 )
 
 
-class ReadRegistersPayloadEncoder(PayloadEncoder[GrowattReadMultipleRegistersRequestMessage]):
+class ReadMultipleRegistersPayloadEncoder(
+    PayloadEncoder[GrowattReadMultipleRegistersRequestMessage]
+):
     def __init__(self):
         super().__init__(GrowattReadMultipleRegistersRequestMessage)
 

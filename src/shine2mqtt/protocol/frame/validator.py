@@ -1,3 +1,4 @@
+from shine2mqtt.protocol.constants import PROTOCOL_VERSIONS_WITH_CRC
 from shine2mqtt.protocol.frame.crc.calculator import CRCCalculator
 from shine2mqtt.protocol.frame.crc.constants import CRC16_LENGTH
 from shine2mqtt.protocol.frame.crc.decoder import CRCDecoder
@@ -12,7 +13,8 @@ class FrameValidator:
     def validate(self, frame: bytes, header: MBAPHeader) -> None:
         self._validate_payload_length(frame, header.length)
 
-        self._validate_crc(frame)
+        if header.protocol_id in PROTOCOL_VERSIONS_WITH_CRC:
+            self._validate_crc(frame)
 
     def _validate_payload_length(self, frame: bytes, expected_payload_length: int) -> None:
         header_length = 8

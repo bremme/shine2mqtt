@@ -32,14 +32,12 @@ class AnnounceRequestDecoder(MessageDecoder[GrowattAnnounceMessage]):
     def decode(self, header: MBAPHeader, payload: bytes) -> GrowattAnnounceMessage:
         return GrowattAnnounceMessage(
             header=header,
-            # Message header block #####################################################
-            # first 70 bytes
+            # Message preamble block #####################################################
             datalogger_serial=self.decode_str(payload, 0, 10),
             # 10-30 is \x00
             inverter_serial=self.decode_str(payload, 30, 10),
             # 40-60 is \x00
             timestamp=self._decode_datetime(payload, offset=60, fmt="B"),
-            # 67-70 is \x00
             # Holding registers (read/write) ###########################################
             # See 4.1 Holding Registers in Protocol document v1.20 (page 9)
             # Offset of 71 in the payload, every register is 2 bytes
