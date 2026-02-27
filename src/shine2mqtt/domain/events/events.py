@@ -3,7 +3,7 @@ from asyncio import Queue
 from dataclasses import dataclass
 from datetime import datetime
 
-from shine2mqtt.domain.models.datalogger import DataLogger
+from shine2mqtt.domain.models.datalogger import Datalogger
 from shine2mqtt.domain.models.inverter import Inverter, InverterState
 
 DomainEvents = Queue["DomainEvent"]
@@ -17,7 +17,7 @@ class DomainEvent(ABC):
 
 @dataclass(frozen=True)
 class DataloggerAnnouncedEvent(DomainEvent):
-    datalogger: DataLogger
+    datalogger: Datalogger
     inverter: Inverter
 
 

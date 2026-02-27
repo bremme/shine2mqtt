@@ -2,7 +2,7 @@ from dataclasses import dataclass
 
 
 @dataclass
-class DataLogger:
+class Datalogger:
     serial: str
     protocol_id: int
     unit_id: int

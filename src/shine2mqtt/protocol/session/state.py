@@ -1,6 +1,6 @@
 from dataclasses import dataclass, field
 
-from shine2mqtt.domain.models.datalogger import DataLogger
+from shine2mqtt.domain.models.datalogger import Datalogger
 from shine2mqtt.domain.models.inverter import Inverter
 from shine2mqtt.protocol.frame.header.header import FunctionCode, MBAPHeader
 
@@ -21,5 +21,5 @@ class TransactionIdTracker:
 
 @dataclass
 class ServerProtocolSessionState:
-    datalogger: DataLogger
+    datalogger: Datalogger
     inverter: Inverter

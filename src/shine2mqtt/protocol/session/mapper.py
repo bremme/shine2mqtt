@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from shine2mqtt.domain.events.events import DataloggerAnnouncedEvent, InverterStateUpdatedEvent
-from shine2mqtt.domain.models.datalogger import DataLogger
+from shine2mqtt.domain.models.datalogger import Datalogger
 from shine2mqtt.domain.models.inverter import (
     Inverter,
     InverterSettings,
@@ -59,8 +59,8 @@ class MessageEventMapper:
         mac_address: str,
         sw_version: str,
         hw_version: str,
-    ) -> DataLogger:
-        return DataLogger(
+    ) -> Datalogger:
+        return Datalogger(
             serial=datalogger_serial,
             sw_version=sw_version,
             ip_address=ip_address,

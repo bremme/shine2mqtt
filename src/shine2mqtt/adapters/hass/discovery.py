@@ -2,7 +2,7 @@ from typing import Any
 
 from shine2mqtt import HOME_PAGE, __version__
 from shine2mqtt.adapters.hass.config import HassDiscoveryConfig
-from shine2mqtt.domain.models.datalogger import DataLogger
+from shine2mqtt.domain.models.datalogger import Datalogger
 
 
 class HassDiscoveryPayloadBuilder:
@@ -24,7 +24,7 @@ class HassDiscoveryPayloadBuilder:
 
     def build_datalogger_discovery_message(
         self,
-        datalogger: DataLogger,
+        datalogger: Datalogger,
     ) -> dict[str, Any]:
         discovery_payload = {
             "availability_topic": self._config.availability_topic,

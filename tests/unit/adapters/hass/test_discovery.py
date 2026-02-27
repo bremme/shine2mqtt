@@ -3,7 +3,7 @@ import pytest
 from shine2mqtt.adapters.hass.config import DeviceConfig, HassDiscoveryConfig
 from shine2mqtt.adapters.hass.discovery import HassDiscoveryPayloadBuilder
 from shine2mqtt.adapters.hass.map import INVERTER_SENSOR_MAP
-from shine2mqtt.domain.models.datalogger import DataLogger
+from shine2mqtt.domain.models.datalogger import Datalogger
 
 
 @pytest.fixture
@@ -63,7 +63,7 @@ class TestMqttDiscoveryBuilder:
 
 class TestMqttDiscoveryBuilderDiscoveryMessage:
     def test_build_datalogger_discovery_message(self, builder: HassDiscoveryPayloadBuilder):
-        datalogger = DataLogger(
+        datalogger = Datalogger(
             serial="ABC123",
             sw_version="1.2.3",
             hw_version="4.5.6",

@@ -1,13 +1,13 @@
 from abc import ABC, abstractmethod
 
 from shine2mqtt.domain.models.config import ConfigResult
-from shine2mqtt.domain.models.datalogger import DataLogger
+from shine2mqtt.domain.models.datalogger import Datalogger
 
 
 class Session(ABC):
     @property
     @abstractmethod
-    def datalogger(self) -> DataLogger:
+    def datalogger(self) -> Datalogger:
         pass
 
     @abstractmethod
