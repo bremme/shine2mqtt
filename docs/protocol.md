@@ -36,17 +36,17 @@ Growatt uses three protocol versions, indicated by the Protocol ID field. The di
 
 The table below lists the main function codes used in the Growatt protocol:
 
-| Name                           | Code (hex) | Standard Modbus? | Type | Description                |
-|--------------------------------|------------|------|-----------|-----------------------------------|
-| ANNOUNCE                       | 0x03       | No   | periodic  | Send holding registers data       |
-| DATA                           | 0x04       | No   | periodic  | Send Input registers data         |
-| BUFFERED_DATA                  | 0x50       | No   | periodic  | Same as DATA, but when original messages was not acknowledged  |
-| PING                           | 0x16       | No   | periodic  | Ping                              |
-| SET_CONFIG                     | 0x18       | No   | datalogger  | Write datalogger register  |
-| GET_CONFIG                     | 0x19       | No   | datalogger  | Read datalogger register   |
-| READ_MULTIPLE_HOLDING_REGISTERS| 0x05       | No   | inverter  | Read multiple holding registers   |
-| WRITE_SINGLE_HOLDING_REGISTER  | 0x06       | Yes  | inverter  | Write single holding register     |
-| WRITE_MULTIPLE_HOLDING_REGISTERS| 0x10      | Yes  | inverter  | Write multiple holding registers  |
+| Name                           | Code (hex) | Standard Modbus | Type | Description                |
+|--------------------------------|------------|------|------------|-----------------------------------|
+| ANNOUNCE                       | 0x03       | No   | periodic   | Send holding registers data       |
+| DATA                           | 0x04       | No   | periodic   | Send Input registers data         |
+| BUFFERED_DATA                  | 0x50       | No   | periodic   | Same as DATA, but when original messages was not acknowledged  |
+| PING                           | 0x16       | No   | periodic   | Ping                              |
+| SET_CONFIG                     | 0x18       | No   | datalogger | Write datalogger register         |
+| GET_CONFIG                     | 0x19       | No   | datalogger | Read datalogger register          |
+| READ_MULTIPLE_HOLDING_REGISTERS| 0x05       | No   | inverter   | Read multiple holding registers   |
+| WRITE_SINGLE_HOLDING_REGISTER  | 0x06       | Yes  | inverter   | Write single holding register     |
+| WRITE_MULTIPLE_HOLDING_REGISTERS| 0x10      | Yes  | inverter   | Write multiple holding registers  |
 
 > Read multiple holding registers is a standard Modbus message, but it should use function code 0x03. Since Growatt already uses 0x03 to send the announce message, 0x05 is used as an alternative.
 
