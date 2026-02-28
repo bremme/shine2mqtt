@@ -38,6 +38,8 @@ class GrowattAnnounceMessage(DataloggerMessage):
     inverter_control_fw_version: str
     lcd_language: str
     device_type: str
+    trackers: int
+    phases: int
     system_time: datetime
     voltage_ac_low_limit: float
     voltage_ac_high_limit: float

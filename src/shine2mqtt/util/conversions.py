@@ -1,3 +1,6 @@
+from collections.abc import Callable
+
+
 def u16_to_bytes(value: int) -> bytes:
     if value < 0:
         raise ValueError("Only unsigned 16 bit integers are allowed")
@@ -29,3 +32,20 @@ def bytes_to_int(value: bytes) -> list[int]:
 
 def bytes_to_u16(value: bytes) -> int:
     return bytes_to_int(value)[0]
+
+
+def reg2byte_calculator(offset: int) -> Callable[[int], int]:
+    def reg2byte(register: int) -> int:
+        return offset + (register * 2)
+
+    return reg2byte
+
+
+def reg2byte(register: int) -> int:
+    offset = 71
+    return offset + (register * 2)
+
+
+def byte2reg(byte_offset: int) -> int:
+    offset = 71
+    return (byte_offset - offset) // 2

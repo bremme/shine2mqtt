@@ -44,6 +44,9 @@ class AnnouncePayloadEncoder(PayloadEncoder[GrowattAnnounceMessage]):
         # Device type (139-155)
         payload[139:155] = self.encode_str(message.device_type, 16)
 
+        payload[159:160] = self.encode_u8(message.trackers)
+        payload[160:161] = self.encode_u8(message.phases)
+
         # System datetime (161-175)
         payload[161:163] = struct.pack(">H", message.system_time.year)
         payload[163:165] = struct.pack(">H", message.system_time.month)

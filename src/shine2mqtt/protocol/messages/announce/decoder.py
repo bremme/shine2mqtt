@@ -2,6 +2,7 @@ from shine2mqtt.protocol.frame.header.header import MBAPHeader
 from shine2mqtt.protocol.messages.announce.announce import GrowattAnnounceMessage, SafetyFunction
 from shine2mqtt.protocol.messages.decoder.decoder import MessageDecoder
 from shine2mqtt.protocol.messages.preamble.decoder import PreambleDecoder
+from shine2mqtt.util.conversions import reg2byte_calculator
 
 POWER_FACTOR_MODES = {
     0: "Unity PF",
@@ -26,23 +27,13 @@ LCD_LANGUAGE_MAP = {
 }
 
 
-def reg2byte(register: int) -> int:
-    offset = 71
-    return offset + (register * 2)
-
-
-def byte2reg(byte_offset: int) -> int:
-    offset = 71
-    return (byte_offset - offset) // 2
-
-
 class AnnounceRequestDecoder(MessageDecoder[GrowattAnnounceMessage]):
     def __init__(self, preamble_decoder: PreambleDecoder):
         self._preamble_decoder = preamble_decoder
 
     def decode(self, header: MBAPHeader, payload: bytes) -> GrowattAnnounceMessage:
         preamble = self._preamble_decoder.decode(payload, protocol_id=header.protocol_id)
-
+        reg2byte = reg2byte_calculator(offset=71)
         return GrowattAnnounceMessage(
             header=header,
             # Message preamble block #####################################################
@@ -52,24 +43,31 @@ class AnnounceRequestDecoder(MessageDecoder[GrowattAnnounceMessage]):
             # Holding registers (read/write) ###########################################
             # See 4.1 Holding Registers in Protocol document v1.20 (page 9)
             # Offset of 71 in the payload, every register is 2 bytes
-            remote_on_off=self.decode_bool(payload, 71),
-            safety_function=self._decode_safety_function(payload, 73),
-            power_factor_memory=self.decode_bool(payload, 75),
-            active_power_ac_max=self.decode_u16(payload, 77),
-            reactive_power_ac_max=self.decode_u16(payload, 79),
-            power_factor=self._decode_u16_scaled(payload, 81, 0.0001),
-            rated_power_ac=self._decode_u32_scaled(payload, 83, 0.1),
-            rated_voltage_dc=self._decode_u16_scaled(payload, 87, 0.1),
-            inverter_fw_version=self._decode_inverter_fw_version(payload, 89),
-            inverter_control_fw_version=self._decode_inverter_control_fw_version(payload, 95),
-            lcd_language=self._decode_lcd_language(payload, 101),
-            device_type=self.decode_str(payload, 139, 16).rstrip("\x00"),
-            system_time=self._decode_datetime(payload, offset=161, fmt="H"),
-            voltage_ac_low_limit=self._decode_u16_scaled(payload, 175, 0.1),
-            voltage_ac_high_limit=self._decode_u16_scaled(payload, 177, 0.1),
-            frequency_ac_low_limit=self._decode_u16_scaled(payload, 179, 0.01),
-            frequency_ac_high_limit=self._decode_u16_scaled(payload, 181, 0.01),
-            power_factor_control_mode=self._decode_power_factor_control_mode(payload, 249),
+            remote_on_off=self.decode_bool(payload, reg2byte(0)),
+            safety_function=self._decode_safety_function(payload, reg2byte(1)),
+            power_factor_memory=self.decode_bool(payload, reg2byte(2)),
+            active_power_ac_max=self.decode_u16(payload, reg2byte(3)),
+            reactive_power_ac_max=self.decode_u16(payload, reg2byte(4)),
+            power_factor=self._decode_u16_scaled(payload, reg2byte(5), 0.0001),
+            rated_power_ac=self._decode_u32_scaled(payload, reg2byte(6), 0.1),
+            rated_voltage_dc=self._decode_u16_scaled(payload, reg2byte(8), 0.1),
+            inverter_fw_version=self._decode_inverter_fw_version(payload, reg2byte(9)),
+            inverter_control_fw_version=self._decode_inverter_control_fw_version(
+                payload, reg2byte(12)
+            ),
+            lcd_language=self._decode_lcd_language(payload, reg2byte(15)),
+            #
+            device_type=self.decode_str(payload, reg2byte(34), 16).rstrip("\x00"),
+            trackers=self.decode_u8(payload, reg2byte(44)),
+            phases=self.decode_u8(payload, reg2byte(44) + 1),
+            #
+            system_time=self._decode_datetime(payload, offset=reg2byte(45), fmt="H"),
+            voltage_ac_low_limit=self._decode_u16_scaled(payload, reg2byte(52), 0.1),
+            voltage_ac_high_limit=self._decode_u16_scaled(payload, reg2byte(53), 0.1),
+            frequency_ac_low_limit=self._decode_u16_scaled(payload, reg2byte(54), 0.01),
+            frequency_ac_high_limit=self._decode_u16_scaled(payload, reg2byte(55), 0.01),
+            #
+            power_factor_control_mode=self._decode_power_factor_control_mode(payload, reg2byte(89)),
         )
 
     def _decode_safety_function(self, payload: bytes, offset: int) -> SafetyFunction:
