@@ -88,3 +88,13 @@ class SafetyFunction:
     high_voltage_fault_ride_through: bool
     rate_of_change_of_frequency_protection: bool
     frequency_derating_recovery: bool
+
+
+INVERTER_MODELS = {}
+
+
+@dataclass(frozen=True)
+class InverterModel:
+    model: str
+    trackers: int
+    phases: int
