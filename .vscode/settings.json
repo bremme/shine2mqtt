@@ -9,8 +9,9 @@
         "editor.codeActionsOnSave": {
             "source.fixAll.ruff": "explicit",
             "source.organizeImports.ruff": "explicit"
-        }
+        },
     },
+    "python.analysis.typeCheckingMode": "standard",
     "sonarlint.connectedMode.project": {
         "connectionId": "bremme",
         "projectKey": "bremme_shine2mqtt"
