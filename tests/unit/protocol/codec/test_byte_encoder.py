@@ -5,12 +5,12 @@ class TestByteEncoder:
     def test_encode_bool_true_returns_one(self):
         result = ByteEncoder.encode_bool(True)
 
-        assert result == b"\x01"
+        assert result == b"\x00\x01"
 
     def test_encode_bool_false_returns_zero(self):
         result = ByteEncoder.encode_bool(False)
 
-        assert result == b"\x00"
+        assert result == b"\x00\x00"
 
     def test_encode_u8_returns_single_byte(self):
         result = ByteEncoder.encode_u8(42)

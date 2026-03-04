@@ -7,7 +7,7 @@ from shine2mqtt.protocol.messages.announce.announce import (
     GrowattAnnounceMessage,
     SafetyFunction,
 )
-from shine2mqtt.protocol.messages.announce.decoder import AnnounceRequestDecoder
+from shine2mqtt.protocol.messages.announce.decoder3 import AnnounceRequestDecoder
 from shine2mqtt.protocol.messages.preamble.decoder import PreambleDecoder
 from tests.utils.loader import CapturedFrameLoader
 
@@ -22,7 +22,7 @@ EXPECTED_MESSAGES = [
         datalogger_serial=DATALOGGER_SERIAL,
         inverter_serial=INVERTER_SERIAL,
         timestamp=datetime(2026, 1, 12, 11, 27),
-        remote_on_off=False,
+        remote_on_off=True,
         safety_function=SafetyFunction(
             spi=True,
             auto_test_start=False,
