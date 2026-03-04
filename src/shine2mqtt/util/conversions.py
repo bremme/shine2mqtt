@@ -41,11 +41,13 @@ def reg2byte_calculator(offset: int) -> Callable[[int], int]:
     return reg2byte
 
 
-def reg2byte(register: int) -> int:
-    offset = 71
+def reg2byte(register: int, offset: int = 0) -> int:
     return offset + (register * 2)
 
 
-def byte2reg(byte_offset: int) -> int:
-    offset = 71
+def byte2reg(byte_offset: int, offset: int = 0) -> int:
     return (byte_offset - offset) // 2
+
+
+def get_bit(value: int, bit_index: int) -> bool:
+    return bool(value & (1 << bit_index))
