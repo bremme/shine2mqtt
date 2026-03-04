@@ -6,6 +6,7 @@ from shine2mqtt.util.logger import logger
 
 class ByteDecoder:
     DEFAULT_DATETIME = datetime(2000, 1, 1, 0, 0, 0)
+    FLOAT_DIGITS = 6
 
     @staticmethod
     def decode_bool(frame: bytes, offset: int) -> bool:
@@ -20,8 +21,18 @@ class ByteDecoder:
         return struct.unpack_from(">H", frame, offset)[0]
 
     @staticmethod
+    def decode_u16_float(frame: bytes, offset: int, scale: float) -> float:
+        value = ByteDecoder.decode_u16(frame, offset)
+        return round(value * scale, ByteDecoder.FLOAT_DIGITS)
+
+    @staticmethod
     def decode_u32(frame: bytes, offset: int) -> int:
         return struct.unpack_from(">I", frame, offset)[0]
+
+    @staticmethod
+    def decode_u32_float(frame: bytes, offset: int, scale: float) -> float:
+        value = ByteDecoder.decode_u32(frame, offset)
+        return round(value * scale, ByteDecoder.FLOAT_DIGITS)
 
     @staticmethod
     def decode_str(frame: bytes, offset: int, length: int) -> str:
@@ -31,7 +42,8 @@ class ByteDecoder:
     def get_bit(value: int, bit_position: int) -> bool:
         return bool(value & (1 << bit_position))
 
-    def decode_datetime(self, frame: bytes, offset: int, fmt: str) -> datetime:
+    @staticmethod
+    def decode_datetime(frame: bytes, offset: int, fmt: str) -> datetime:
         step = 2 if fmt == "H" else 1
         year_offset = 0 if fmt == "H" else 2000
 
@@ -50,7 +62,7 @@ class ByteDecoder:
             logger.warning(
                 f"Invalid datetime values: {year}-{month}-{day} {hour}:{minute}:{second}, return default datetime {self.DEFAULT_DATETIME}"
             )
-            return self.DEFAULT_DATETIME
+            return ByteDecoder.DEFAULT_DATETIME
 
 
 class ByteEncoder:
@@ -80,3 +92,18 @@ class ByteEncoder:
             return value | (1 << bit_index)
         else:
             return value & ~(1 << bit_index)
+
+    @staticmethod
+    def encode_datetime(timestamp: datetime, fmt: str) -> bytes:
+        step = 2 if fmt == "H" else 1
+        year_offset = 0 if fmt == "H" else 2000
+
+        payload = bytearray(7 * step)
+        struct.pack_into(f">{fmt}", payload, 0 * step, timestamp.year - year_offset)
+        struct.pack_into(f">{fmt}", payload, 1 * step, timestamp.month)
+        struct.pack_into(f">{fmt}", payload, 2 * step, timestamp.day)
+        struct.pack_into(f">{fmt}", payload, 3 * step, timestamp.hour)
+        struct.pack_into(f">{fmt}", payload, 4 * step, timestamp.minute)
+        struct.pack_into(f">{fmt}", payload, 5 * step, timestamp.second)
+        struct.pack_into(f">{fmt}", payload, 6 * step, timestamp.weekday())
+        return bytes(payload)

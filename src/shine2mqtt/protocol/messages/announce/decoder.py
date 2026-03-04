@@ -48,9 +48,9 @@ class AnnounceRequestDecoder(MessageDecoder[GrowattAnnounceMessage]):
             power_factor_memory=self.decode_bool(payload, reg2byte(2)),
             active_power_ac_max=self.decode_u16(payload, reg2byte(3)),
             reactive_power_ac_max=self.decode_u16(payload, reg2byte(4)),
-            power_factor=self._decode_u16_scaled(payload, reg2byte(5), 0.0001),
-            rated_power_ac=self._decode_u32_scaled(payload, reg2byte(6), 0.1),
-            rated_voltage_dc=self._decode_u16_scaled(payload, reg2byte(8), 0.1),
+            power_factor=self.decode_u16_float(payload, reg2byte(5), 0.0001),
+            rated_power_ac=self.decode_u32_float(payload, reg2byte(6), 0.1),
+            rated_voltage_dc=self.decode_u16_float(payload, reg2byte(8), 0.1),
             inverter_fw_version=self._decode_inverter_fw_version(payload, reg2byte(9)),
             inverter_control_fw_version=self._decode_inverter_control_fw_version(
                 payload, reg2byte(12)
@@ -61,11 +61,11 @@ class AnnounceRequestDecoder(MessageDecoder[GrowattAnnounceMessage]):
             trackers=self.decode_u8(payload, reg2byte(44)),
             phases=self.decode_u8(payload, reg2byte(44) + 1),
             #
-            system_time=self._decode_datetime(payload, offset=reg2byte(45), fmt="H"),
-            voltage_ac_low_limit=self._decode_u16_scaled(payload, reg2byte(52), 0.1),
-            voltage_ac_high_limit=self._decode_u16_scaled(payload, reg2byte(53), 0.1),
-            frequency_ac_low_limit=self._decode_u16_scaled(payload, reg2byte(54), 0.01),
-            frequency_ac_high_limit=self._decode_u16_scaled(payload, reg2byte(55), 0.01),
+            system_time=self.decode_datetime(payload, offset=reg2byte(45), fmt="H"),
+            voltage_ac_low_limit=self.decode_u16_float(payload, reg2byte(52), 0.1),
+            voltage_ac_high_limit=self.decode_u16_float(payload, reg2byte(53), 0.1),
+            frequency_ac_low_limit=self.decode_u16_float(payload, reg2byte(54), 0.01),
+            frequency_ac_high_limit=self.decode_u16_float(payload, reg2byte(55), 0.01),
             #
             power_factor_control_mode=self._decode_power_factor_control_mode(payload, reg2byte(89)),
         )
