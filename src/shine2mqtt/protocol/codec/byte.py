@@ -9,7 +9,7 @@ class ByteDecoder:
 
     @staticmethod
     def decode_bool(frame: bytes, offset: int) -> bool:
-        return struct.unpack_from(">B", frame, offset)[0] == 1
+        return struct.unpack_from(">H", frame, offset)[0] == 1
 
     @staticmethod
     def decode_u8(frame: bytes, offset: int) -> int:
@@ -56,7 +56,7 @@ class ByteDecoder:
 class ByteEncoder:
     @staticmethod
     def encode_bool(value: bool) -> bytes:
-        return struct.pack(">B", 1 if value else 0)
+        return struct.pack(">H", 1 if value else 0)
 
     @staticmethod
     def encode_u8(value: int) -> bytes:
