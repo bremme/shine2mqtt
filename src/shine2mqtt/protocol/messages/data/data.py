@@ -13,7 +13,7 @@ class InverterStatus(Enum):
 
 # Datalogger messages ######################################################################
 # requests
-@dataclass
+@dataclass(frozen=True)
 class GrowattDataMessage(DataloggerMessage):
     inverter_serial: str
     #
@@ -57,6 +57,6 @@ class GrowattDataMessage(DataloggerMessage):
     temperature: float
 
 
-@dataclass
+@dataclass(frozen=True)
 class GrowattBufferedDataMessage(GrowattDataMessage):
     pass

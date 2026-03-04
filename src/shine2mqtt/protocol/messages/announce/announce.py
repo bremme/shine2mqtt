@@ -20,7 +20,7 @@ class SafetyFunction:
 
 # Datalogger messages ######################################################################
 # requests
-@dataclass
+@dataclass(frozen=True)
 class GrowattAnnounceMessage(DataloggerMessage):
     # message header fields
     inverter_serial: str
